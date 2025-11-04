@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraGlow Boutique | Luxury Shopping Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #8a6d3b;
+            --secondary: #f4f1ea;
+            --accent: #d4af37;
+            --dark: #333;
+            --light: #fff;
+            --gray: #f5f5f5;
+            --border: #e0e0e0;
+            --success: #28a745;
+            --danger: #dc3545;
+        }
+
+        body {
+            background-color: var(--secondary);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--light);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 22px;
+            color: var(--dark);
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent);
+            color: var(--light);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Main Content */
+        .main-content {
+            display: flex;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        /* Cart Section */
+        .cart-section {
+            flex: 2;
+            background-color: var(--light);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            color: var(--accent);
+        }
+
+        .cart-items {
+            margin-bottom: 25px;
+        }
+
+        .cart-item {
+            display: flex;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .item-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 20px;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .item-description {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .item-price {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .item-controls {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            background-color: var(--gray);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-input {
+            width: 40px;
+            height: 30px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            margin: 0 5px;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+        }
+
+        .remove-btn i {
+            margin-right: 5px;
+        }
+
+        .wishlist-btn {
+            background: none;
+            border: none;
+            color: #666;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            margin-left: 15px;
+        }
+
+        .wishlist-btn.active {
+            color: var(--danger);
+        }
+
+        .wishlist-btn i {
+            margin-right: 5px;
+        }
+
+        .cart-summary {
+            background-color: var(--gray);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .summary-total {
+            font-weight: 700;
+            font-size: 18px;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary);
+            color: var(--light);
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .checkout-btn i {
+            margin-right: 10px;
+        }
+
+        .checkout-btn:hover {
+            background-color: var(--accent);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            flex: 1;
+        }
+
+        .promo-section, .recommendations-section {
+            background-color: var(--light);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .promo-input {
+            display: flex;
+            margin-top: 15px;
+        }
+
+        .promo-input input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px 0 0 8px;
+        }
+
+        .promo-input button {
+            padding: 0 20px;
+            background-color: var(--primary);
+            color: var(--light);
+            border: none;
+            border-radius: 0 8px 8px 0;
+            cursor: pointer;
+        }
+
+        .recommendation-item {
+            display: flex;
+            margin-top: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .rec-image {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-right: 15px;
+        }
+
+        .rec-details {
+            flex: 1;
+        }
+
+        .rec-name {
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .rec-price {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .add-to-cart-btn {
+            background: none;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 8px;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--primary);
+            color: var(--light);
+        }
+
+        /* Features Section */
+        .features-section {
+            display: flex;
+            justify-content: space-between;
+            margin: 40px 0;
+            gap: 20px;
+        }
+
+        .feature {
+            flex: 1;
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-icon {
+            font-size: 36px;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .feature-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 40px 0;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .footer-column {
+            flex: 1;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: var(--light);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .main-content {
+                flex-direction: column;
+            }
+
+            .features-section {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                margin-top: 15px;
+            }
+
+            .cart-item {
+                flex-direction: column;
+            }
+
+            .item-image {
+                margin-bottom: 15px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .end{
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <i class="fas fa-gem"></i>
+                    AuraGlow Boutique
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">Collections</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+                <div class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">3</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Cart Section -->
+            <section class="cart-section">
+                <h2 class="section-title">
+                    <i class="fas fa-shopping-cart"></i>
+                    Your Shopping Cart
+                </h2>
+                
+                <div class="cart-items">
+                    <!-- Cart Item 1 -->
+                    <div class="cart-item">
+                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Luxury Watch" class="item-image">
+                        <div class="item-details">
+                            <h3 class="item-name">Eternal Timepiece</h3>
+                            <p class="item-description">Premium luxury watch with sapphire crystal and genuine leather strap</p>
+                            <div class="item-price">$349.99</div>
+                            <div class="item-controls">
+                                <div class="quantity-control">
+                                    <button class="quantity-btn"><i class="fas fa-minus"></i></button>
+                                    <input type="text" class="quantity-input" value="1">
+                                    <button class="quantity-btn"><i class="fas fa-plus"></i></button>
+                                </div>
+                                <button class="remove-btn">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                                <button class="wishlist-btn active">
+                                    <i class="fas fa-heart"></i> Saved
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cart Item 2 -->
+                    <div class="cart-item">
+                        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Leather Bag" class="item-image">
+                        <div class="item-details">
+                            <h3 class="item-name">Artisan Leather Tote</h3>
+                            <p class="item-description">Handcrafted full-grain leather tote with multiple compartments</p>
+                            <div class="item-price">$189.99</div>
+                            <div class="item-controls">
+                                <div class="quantity-control">
+                                    <button class="quantity-btn"><i class="fas fa-minus"></i></button>
+                                    <input type="text" class="quantity-input" value="1">
+                                    <button class="quantity-btn"><i class="fas fa-plus"></i></button>
+                                </div>
+                                <button class="remove-btn">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                                <button class="wishlist-btn">
+                                    <i class="far fa-heart"></i> Save for Later
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cart Item 3 -->
+                    <div class="cart-item">
+                        <img src="https://images.unsplash.com/photo-1515955656352-a1fa3ffcd111?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Sunglasses" class="item-image">
+                        <div class="item-details">
+                            <h3 class="item-name">Aviator Classic Sunglasses</h3>
+                            <p class="item-description">Polarized lenses with UV400 protection and gold metal frame</p>
+                            <div class="item-price">$129.99</div>
+                            <div class="item-controls">
+                                <div class="quantity-control">
+                                    <button class="quantity-btn"><i class="fas fa-minus"></i></button>
+                                    <input type="text" class="quantity-input" value="1">
+                                    <button class="quantity-btn"><i class="fas fa-plus"></i></button>
+                                </div>
+                                <button class="remove-btn">
+                                    <i class="fas fa-trash"></i> Remove
+                                </button>
+                                <button class="wishlist-btn">
+                                    <i class="far fa-heart"></i> Save for Later
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span>$669.97</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span>$9.99</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax</span>
+                        <span>$53.60</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total</span>
+                        <span>$733.56</span>
+                    </div>
+                    <button class="checkout-btn">
+                        <i class="fas fa-lock"></i> Proceed to Checkout
+                    </button>
+                </div>
+            </section>
+            
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Promo Code Section -->
+                <section class="promo-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-tag"></i>
+                        Promo Code
+                    </h3>
+                    <p>Enter your promo code to get discounts on your order</p>
+                    <div class="promo-input">
+                        <input type="text" placeholder="Enter promo code">
+                        <button>Apply</button>
+                    </div>
+                </section>
+                
+                <!-- Recommendations Section -->
+                <section class="recommendations-section">
+                    <h3 class="section-title">
+                        <i class="fas fa-fire"></i>
+                        You Might Also Like
+                    </h3>
+                    
+                    <!-- Recommendation 1 -->
+                    <div class="recommendation-item">
+                        <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Camera" class="rec-image">
+                        <div class="rec-details">
+                            <h4 class="rec-name">Vintage Film Camera</h4>
+                            <div class="rec-price">$249.99</div>
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Recommendation 2 -->
+                    <div class="recommendation-item">
+                        <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Perfume" class="rec-image">
+                        <div class="rec-details">
+                            <h4 class="rec-name">Signature Scent Perfume</h4>
+                            <div class="rec-price">$89.99</div>
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Recommendation 3 -->
+                    <div class="recommendation-item">
+                        <img src="https://images.unsplash.com/photo-1544441893-675973e31985?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Scarf" class="rec-image">
+                        <div class="rec-details">
+                            <h4 class="rec-name">Cashmere Blend Scarf</h4>
+                            <div class="rec-price">$79.99</div>
+                            <button class="add-to-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+        </div>
+        
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fas fa-shipping-fast"></i>
+                </div>
+                <h3 class="feature-title">Free Shipping</h3>
+                <p>Free standard shipping on orders over $100</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fas fa-undo-alt"></i>
+                </div>
+                <h3 class="feature-title">Easy Returns</h3>
+                <p>30-day hassle-free returns policy</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fas fa-lock"></i>
+                </div>
+                <h3 class="feature-title">Secure Payment</h3>
+                <p>Your payment information is safe with us</p>
+            </div>
+            
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3 class="feature-title">24/7 Support</h3>
+                <p>Round-the-clock customer service</p>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>AuraGlow Boutique</h3>
+                    <p>Luxury lifestyle products curated for the discerning customer. Experience elegance in everyday living.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">Collections</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Luxury Lane, Beverly Hills, CA</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> hello@auraglow.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 AuraGlow Boutique. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <end>
+        This is made by <strong>Mphohadi Pitso</strong>
+    </end>
+
+    <script>
+        // Cart functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Quantity controls
+            const minusButtons = document.querySelectorAll('.quantity-btn:first-child');
+            const plusButtons = document.querySelectorAll('.quantity-btn:last-child');
+            const quantityInputs = document.querySelectorAll('.quantity-input');
+            const removeButtons = document.querySelectorAll('.remove-btn');
+            const wishlistButtons = document.querySelectorAll('.wishlist-btn');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart-btn');
+            const cartCount = document.querySelector('.cart-count');
+            
+            // Update quantity
+            function updateQuantity(input, change) {
+                let currentValue = parseInt(input.value);
+                currentValue += change;
+                if (currentValue < 1) currentValue = 1;
+                input.value = currentValue;
+                updateCartTotal();
+            }
+            
+            // Update cart total
+            function updateCartTotal() {
+                let subtotal = 0;
+                const cartItems = document.querySelectorAll('.cart-item');
+                
+                cartItems.forEach(item => {
+                    const priceText = item.querySelector('.item-price').textContent;
+                    const price = parseFloat(priceText.replace('$', ''));
+                    const quantity = parseInt(item.querySelector('.quantity-input').value);
+                    subtotal += price * quantity;
+                });
+                
+                const shipping = 9.99;
+                const tax = subtotal * 0.08;
+                const total = subtotal + shipping + tax;
+                
+                document.querySelector('.summary-row:nth-child(1) span:last-child').textContent = '$' + subtotal.toFixed(2);
+                document.querySelector('.summary-row:nth-child(3) span:last-child').textContent = '$' + tax.toFixed(2);
+                document.querySelector('.summary-total span:last-child').textContent = '$' + total.toFixed(2);
+            }
+            
+            // Remove item from cart
+            function removeItem(button) {
+                const item = button.closest('.cart-item');
+                item.style.opacity = '0';
+                setTimeout(() => {
+                    item.remove();
+                    updateCartTotal();
+                    updateCartCount(-1);
+                }, 300);
+            }
+            
+            // Toggle wishlist
+            function toggleWishlist(button) {
+                button.classList.toggle('active');
+                if (button.classList.contains('active')) {
+                    button.innerHTML = '<i class="fas fa-heart"></i> Saved';
+                } else {
+                    button.innerHTML = '<i class="far fa-heart"></i> Save for Later';
+                }
+            }
+            
+            // Add to cart from recommendations
+            function addToCart(button) {
+                const item = button.closest('.recommendation-item');
+                const name = item.querySelector('.rec-name').textContent;
+                const price = item.querySelector('.rec-price').textContent;
+                
+                alert(`${name} added to cart!`);
+                updateCartCount(1);
+            }
+            
+            // Update cart count
+            function updateCartCount(change) {
+                let currentCount = parseInt(cartCount.textContent);
+                currentCount += change;
+                if (currentCount < 0) currentCount = 0;
+                cartCount.textContent = currentCount;
+            }
+            
+            // Event listeners
+            minusButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const input = this.nextElementSibling;
+                    updateQuantity(input, -1);
+                });
+            });
+            
+            plusButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const input = this.previousElementSibling;
+                    updateQuantity(input, 1);
+                });
+            });
+            
+            quantityInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    if (this.value < 1) this.value = 1;
+                    updateCartTotal();
+                });
+            });
+            
+            removeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    removeItem(this);
+                });
+            });
+            
+            wishlistButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    toggleWishlist(this);
+                });
+            });
+            
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    addToCart(this);
+                });
+            });
+            
+            // Promo code functionality
+            const promoButton = document.querySelector('.promo-input button');
+            promoButton.addEventListener('click', function() {
+                const promoInput = document.querySelector('.promo-input input');
+                if (promoInput.value.trim() !== '') {
+                    alert('Promo code applied! You saved 15% on your order.');
+                    promoInput.value = '';
+                } else {
+                    alert('Please enter a promo code.');
+                }
+            });
+            
+            // Checkout button
+            const checkoutButton = document.querySelector('.checkout-btn');
+            checkoutButton.addEventListener('click', function() {
+                alert('Thank you for your purchase! You will be redirected to the checkout page.');
+            });
+        });
+    </script>
+</body>
+</html>
